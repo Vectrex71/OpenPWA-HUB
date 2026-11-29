@@ -9,7 +9,7 @@ A purely static, zero-server-cost directory for Progressive Web Apps (PWAs), opt
 - 📬 **GitHub Issues Submissions**: Friendly submission form that creates formatted GitHub issues with pre-filled JSON configurations.
 - 💬 **Giscus Comments**: Community discussions and reviews powered by GitHub Discussions without third-party trackers.
 
----
+<img width="1917" height="1024" alt="Screenshot 2026-11-29 17 08 09" src="https://github.com/user-attachments/assets/1d90c323-71db-403f-8b51-281bc9f63383" />
 
 ## 📁 Project & Directory Structure
 
@@ -39,7 +39,7 @@ A purely static, zero-server-cost directory for Progressive Web Apps (PWAs), opt
 └── vite.config.ts
 ```
 
----
+<img width="1917" height="1024" alt="Screenshot 2026-11-29 17 08 26" src="https://github.com/user-attachments/assets/90a526e8-954c-4358-9c9e-08106d8cfa28" />
 
 ## 📄 App Entry Schema (`apps/<id>.json`)
 
@@ -98,7 +98,7 @@ Each application is defined as an individual `.json` file inside the `/apps/` fo
 - `author`: Developer, studio, or team name.
 - `license`: Software license (e.g., `MIT`, `Apache-2.0`, `GPL-3.0`, `Freemium`).
 
----
+<img width="1917" height="1024" alt="Screenshot 2026-11-29 17 08 38" src="https://github.com/user-attachments/assets/38de8cae-26ee-4a6e-a7ae-5c2edce4f2ba" />
 
 ## 🛠️ Local Development
 
