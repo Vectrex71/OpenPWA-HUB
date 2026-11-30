@@ -3,7 +3,7 @@ import { Wifi, Sparkles, Code2, ArrowUpDown, FilterX } from 'lucide-react';
 import { CategoryKey } from '../types/pwa';
 
 export const CATEGORIES: { id: CategoryKey; label: string }[] = [
-  { id: 'all', label: 'All Categories' },
+  { id: 'all', label: 'All Apps' },
   { id: 'Productivity', label: 'Productivity' },
   { id: 'Graphics & Design', label: 'Graphics & Design' },
   { id: 'Audio & Video', label: 'Audio & Video' },

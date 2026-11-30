@@ -11,8 +11,7 @@ import { CategoryNav, SortOption } from './components/CategoryNav';
 import { AppCard } from './components/AppCard';
 import { AppDetailModal } from './components/AppDetailModal';
 import { SubmissionModal } from './components/SubmissionModal';
-import { SettingsModal } from './components/SettingsModal';
-import { DocsModal } from './components/DocsModal';
+import { SupportModal } from './components/SupportModal';
 import { Footer } from './components/Footer';
 import { DynamicBackground } from './components/DynamicBackground';
 import { sendWakeBeacon } from './utils/telemetry';
@@ -35,8 +34,7 @@ export default function App() {
   // Modals
   const [selectedApp, setSelectedApp] = useState<PWAEntry | null>(null);
   const [isSubmitOpen, setIsSubmitOpen] = useState(false);
-  const [isDocsOpen, setIsDocsOpen] = useState(false);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isSupportOpen, setIsSupportOpen] = useState(false);
 
   // Load database.json asynchronously
   const loadDatabase = async () => {
@@ -179,6 +177,7 @@ export default function App() {
       {/* Top Header with Compact Search Bar */}
       <Header
         onOpenSubmit={() => setIsSubmitOpen(true)}
+        onOpenSupport={() => setIsSupportOpen(true)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
       />
@@ -301,8 +300,7 @@ export default function App() {
       {/* Footer */}
       <Footer
         onOpenSubmit={() => setIsSubmitOpen(true)}
-        onOpenDocs={() => setIsDocsOpen(true)}
-        onOpenSettings={() => setIsSettingsOpen(true)}
+        onOpenSupport={() => setIsSupportOpen(true)}
       />
 
       {/* Modals */}
@@ -318,14 +316,9 @@ export default function App() {
         onSimulateAdd={handleSimulateAdd}
       />
 
-      <SettingsModal
-        isOpen={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
-      />
-
-      <DocsModal
-        isOpen={isDocsOpen}
-        onClose={() => setIsDocsOpen(false)}
+      <SupportModal
+        isOpen={isSupportOpen}
+        onClose={() => setIsSupportOpen(false)}
       />
     </div>
   );

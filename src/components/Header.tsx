@@ -1,14 +1,16 @@
 import React, { useRef, useEffect } from 'react';
-import { Plus, Search, X } from 'lucide-react';
+import { Plus, Search, X, Heart } from 'lucide-react';
 
 interface HeaderProps {
   onOpenSubmit: () => void;
+  onOpenSupport: () => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onOpenSubmit,
+  onOpenSupport,
   searchQuery,
   onSearchChange,
 }) => {
@@ -36,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="sticky top-0 z-40 w-full bg-[#e6ecf4]/95 backdrop-blur-md border-b border-white/60 shadow-[0_4px_14px_rgba(184,196,214,0.4)]">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-16 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4">
         {/* Top Bar on Mobile / Left Section on Desktop */}
-        <div className="flex items-center justify-between gap-3 w-full sm:w-auto">
+        <div className="flex items-center justify-between gap-2 w-full sm:w-auto">
           {/* Brand Mark with Custom App Icon */}
           <a
             href="#"
@@ -52,8 +54,17 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
           </a>
 
-          {/* Action button on Mobile */}
-          <div className="flex items-center sm:hidden shrink-0">
+          {/* Action buttons on Mobile */}
+          <div className="flex items-center gap-1.5 sm:hidden shrink-0">
+            <button
+              type="button"
+              onClick={onOpenSupport}
+              className="flex h-8 w-8 items-center justify-center rounded-xl neu-button text-rose-500 hover:text-rose-600 cursor-pointer active:scale-95"
+              title="Support OpenPWA Hub"
+              aria-label="Support OpenPWA Hub"
+            >
+              <Heart className="h-3.5 w-3.5 fill-rose-500/15 stroke-[2.3]" />
+            </button>
             <button
               type="button"
               onClick={onOpenSubmit}
@@ -98,7 +109,16 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Desktop-only Actions */}
-        <div className="hidden sm:flex items-center gap-3 shrink-0">
+        <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenSupport}
+            className="flex h-9 w-9 items-center justify-center rounded-xl neu-button text-rose-500 hover:text-rose-600 cursor-pointer active:scale-95"
+            title="Support OpenPWA Hub"
+            aria-label="Support OpenPWA Hub"
+          >
+            <Heart className="h-4 w-4 fill-rose-500/15 stroke-[2.3]" />
+          </button>
           <button
             type="button"
             onClick={onOpenSubmit}

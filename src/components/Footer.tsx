@@ -1,19 +1,19 @@
 import React from 'react';
-import { Github, Globe } from 'lucide-react';
-import { getGitHubRepo } from '../utils/config';
+import { Github, Heart } from 'lucide-react';
+import { resolveAssetUrl } from '../utils/config';
 
 interface FooterProps {
   onOpenSubmit: () => void;
-  onOpenDocs: () => void;
-  onOpenSettings: () => void;
+  onOpenSupport: () => void;
 }
+
+const GITHUB_REPO_URL = 'https://github.com/Vectrex71/OpenPWA-HUB';
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenSubmit,
-  onOpenDocs,
-  onOpenSettings,
+  onOpenSupport,
 }) => {
-  const repo = getGitHubRepo();
+  const synLabsLogoSrc = resolveAssetUrl('/assets/aistudio/SynLabsLogo_abed967b.png');
 
   return (
     <footer className="mt-20 border-t border-white/60 bg-[#e6ecf4] py-12 text-xs text-slate-500 shadow-[0_-4px_16px_rgba(184,196,214,0.3)]">
@@ -39,20 +39,16 @@ export const Footer: React.FC<FooterProps> = ({
             </button>
             <button
               type="button"
-              onClick={onOpenDocs}
-              className="neu-button px-3 py-1.5 rounded-xl hover:text-sky-700 transition-colors cursor-pointer"
+              onClick={onOpenSupport}
+              className="neu-button flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-rose-600 hover:text-rose-700 transition-colors cursor-pointer"
+              title="Support OpenPWA Hub"
+              aria-label="Support OpenPWA Hub"
             >
-              Architecture
-            </button>
-            <button
-              type="button"
-              onClick={onOpenSettings}
-              className="neu-button px-3 py-1.5 rounded-xl hover:text-sky-700 transition-colors cursor-pointer"
-            >
-              Repo Settings
+              <Heart className="h-3.5 w-3.5 fill-rose-500/20 text-rose-500 stroke-[2.3]" />
+              <span>Support</span>
             </button>
             <a
-              href={`https://github.com/${repo.replace(/^https?:\/\/github\.com\//, '')}`}
+              href={GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="neu-button flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:text-slate-900 transition-colors"
@@ -61,40 +57,26 @@ export const Footer: React.FC<FooterProps> = ({
               <span>GitHub</span>
             </a>
             <a
-              href="https://web.dev/progressive-web-apps/"
+              href="https://hj-wuethrich.cv"
               target="_blank"
               rel="noopener noreferrer"
-              className="neu-button flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:text-slate-900 transition-colors"
+              className="neu-button flex items-center px-3 py-1.5 rounded-xl transition-all hover:text-slate-900 active:scale-95 cursor-pointer"
+              title="Visit hj-wuethrich.cv"
+              aria-label="SynLabs — Visit hj-wuethrich.cv"
             >
-              <Globe className="h-3.5 w-3.5 text-sky-600" />
-              <span>web.dev/pwa</span>
+              <img
+                src={synLabsLogoSrc}
+                alt="SynLabs"
+                className="h-4 w-[70px] object-fill rounded-[2px]"
+              />
             </a>
           </div>
         </div>
 
-        {/* Bottom line: Copyright & Synthek Design Link */}
+        {/* Bottom line: Copyright */}
         <div className="mt-8 pt-6 border-t border-slate-300/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 font-medium">
           <div>
             © {new Date().getFullYear()} OpenPWA Hub · MIT License · Soft Neumorphic Edition.
-          </div>
-          <div>
-            <a
-              href="https://hj-wuethrich.cv"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="neu-button px-3.5 py-1.5 rounded-xl inline-flex items-center gap-2 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
-              title="Visit hj-wuethrich.cv"
-            >
-              <span className="text-[11px] font-semibold text-slate-500">Design by</span>
-              <img
-                src="./site-assets/SynthekDesign.png"
-                alt="Synthek Design"
-                className="h-4.5 w-auto object-contain rounded"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = './site-assets/SynthelDesign.png';
-                }}
-              />
-            </a>
           </div>
         </div>
       </div>
